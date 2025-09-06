@@ -1,0 +1,23 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for httpd
+- name: Update all the packages on the system
+  ansible.builtin.apt:
+    update_cache: yes
+    upgrade: dist
+    state: latest
+
+- name: Install apache server
+  ansible.builtin.apt:
+    name: apache2
+    state: present
+    update_cache: yes
+
+- name: Copy file and paste the file in /var/www/html/
+  ansible.builtin.copy:
+    src: files/index.html
+    dest: /var/www/html
+    owner: root
+    group: root
+    mode: '0644'
+
